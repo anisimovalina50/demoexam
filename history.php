@@ -264,19 +264,44 @@ if(!$query) die('query error: ' . $con->error);
             font-size: 18px;
             font-weight: 300;
         }
-
+/* Адаптивность */ 
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .request h2 {
+                font-size: 18px;
+            }
+            
+            .review-form {
+                flex-direction: column;
+            }
+            
+            .review-form input[type="text"] {
+                width: 100%;
+            }
+            
+            .review-form button {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="index.php" class="btn-home">🏠 На главную</a>
+        <a href="index.php" class="btn-home">На главную</a>
         
-        <h1>📋 Мои заявки на банкет</h1>
+        <h1>Мои заявки на банкет</h1>
         
         <?php
         $i = 0;
         if($query->num_rows == 0) {
-            echo '<div class="empty-state">🎉 У вас пока нет заявок.<br><br>✍️ <a href="create.php" style="color: var(--gold);">Создать новую заявку</a></div>';
+            echo '<div class="empty-state">У вас пока нет заявок.<br><br><a href="create.php" style="color: var(--gold);">Создать новую заявку</a></div>';
         }
         while($request = $query->fetch_assoc()) {
             $i++; 
@@ -291,15 +316,15 @@ if(!$query) die('query error: ' . $con->error);
             
             echo '
             <div class="request">
-                <h2>🎯 Заявка #' . $request['id'] . '</h2>
-                <p><b>📅 Дата проведения:</b> ' . htmlspecialchars($request['date']) . '</p>
-                <p><b>🍽️ Тип площадки:</b> ' . htmlspecialchars($request['curses']) . '</p>
-                <p><b>💳 Способ оплаты:</b> ' . htmlspecialchars($request['payment']) . '</p>
-                <p><b>📊 Статус:</b> <span class="' . $status_class . '">' . $status_text . '</span></p>';
+                <h2>Заявка #' . $request['id'] . '</h2>
+                <p><b>Дата проведения:</b> ' . htmlspecialchars($request['date']) . '</p>
+                <p><b>Тип площадки:</b> ' . htmlspecialchars($request['curses']) . '</p>
+                <p><b>Способ оплаты:</b> ' . htmlspecialchars($request['payment']) . '</p>
+                <p><b>Статус:</b> <span class="' . $status_class . '">' . $status_text . '</span></p>';
             
             // Если есть отзыв, показываем его
             if(!empty($request['review'])) {
-                echo '<div class="review-text"><b>⭐ Ваш отзыв:</b> ' . htmlspecialchars($request['review']) . '</div>';
+                echo '<div class="review-text"><b>Ваш отзыв:</b> ' . htmlspecialchars($request['review']) . '</div>';
             }
             
             // Если статус "Завершено" - показываем форму для отзыва
@@ -308,8 +333,8 @@ if(!$query) die('query error: ' . $con->error);
                 <div class="review-form">
                     <form action="" method="POST" style="display: flex; gap: 10px; width: 100%; flex-wrap: wrap;">
                         <input type="hidden" name="request_id" value="' . $request['id'] . '">
-                        <input type="text" name="review" placeholder="✍️ Оставьте отзыв о проведённом банкете..." value="' . htmlspecialchars($request['review'] ?? '') . '">
-                        <button type="submit">⭐ Оставить отзыв</button>
+                        <input type="text" name="review" placeholder="Оставьте отзыв о проведённом банкете..." value="' . htmlspecialchars($request['review'] ?? '') . '">
+                        <button type="submit">Оставить отзыв</button>
                     </form>
                 </div>';
             }

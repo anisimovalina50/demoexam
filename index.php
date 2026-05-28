@@ -241,6 +241,41 @@ $is_admin = isset($_SESSION['admin']) && $_SESSION['admin'];
       font-size: 16px;
       font-family: 'Oswald', sans-serif;
     }
+    /* Адаптивность */ 
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .mySlides img {
+        height: 300px;
+      }
+      
+      .text {
+        font-size: 14px;
+        bottom: 10px;
+        left: 10px;
+      }
+      
+      .prev, .next {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+
+      .features-title {
+        font-size: 24px;
+      }
+
+      .feature-card h3 {
+        font-size: 18px;
+      }
+
+      .feature-card p {
+        font-size: 14px;
+      }
+    }
+
   </style>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
@@ -253,15 +288,15 @@ $is_admin = isset($_SESSION['admin']) && $_SESSION['admin'];
     <!-- Кнопки навигации -->
     <div class="nav-buttons">
       <?php if (!isset($_SESSION['user_id'])): ?>
-        <a href="login.php" class="btn-login">🔐 Войти</a>
-        <a href="register.php" class="btn-register">📝 Регистрация</a>
+        <a href="login.php" class="btn-login">Войти</a>
+        <a href="register.php" class="btn-register">Регистрация</a>
       <?php elseif ($is_admin): ?>
-        <a href="admin.php" class="btn-admin">👑 Панель администратора</a>
-        <a href="?logout=1" class="btn-exit">🚪 Выход</a>
+        <a href="admin.php" class="btn-admin">Панель администратора</a>
+        <a href="?logout=1" class="btn-exit">Выход</a>
       <?php elseif (isset($_SESSION['user_id'])): ?>
-        <a href="history.php" class="btn-lk">📋 Мои заявки</a>
-        <a href="create.php" class="btn-create">🎉 Новая заявка</a>
-        <a href="?logout=1" class="btn-exit">🚪 Выход</a>
+        <a href="history.php" class="btn-lk">Мои заявки</a>
+        <a href="create.php" class="btn-create">Новая заявка</a>
+        <a href="?logout=1" class="btn-exit">Выход</a>
       <?php endif; ?>
     </div>
   </div>
@@ -271,22 +306,22 @@ $is_admin = isset($_SESSION['admin']) && $_SESSION['admin'];
 <div class="slideshow-container">
   <div class="mySlides fade">
     <img src="img/slider1.jpg" alt="Банкетный зал">
-    <div class="text">🏛️ Просторный банкетный зал</div>
+    <div class="text">Просторный банкетный зал</div>
   </div>
 
   <div class="mySlides fade">
     <img src="img/slider3.jpg" alt="Ресторан для банкета">
-    <div class="text">🍷 Изысканный ресторан</div>
+    <div class="text">Изысканный ресторан</div>
   </div>
 
   <div class="mySlides fade">
     <img src="img/slider2.jpg" alt="Летняя веранда">
-    <div class="text">🌞 Уютная летняя веранда</div>
+    <div class="text">Уютная летняя веранда</div>
   </div>
 
   <div class="mySlides fade">
     <img src="img/slider4.jpg" alt="Закрытая веранда">
-    <div class="text">🏠 Тёплая закрытая веранда</div>
+    <div class="text">Тёплая закрытая веранда</div>
   </div>
 
   <a class="prev" onclick="plusSlides(-1)">❮</a>
@@ -303,21 +338,21 @@ $is_admin = isset($_SESSION['admin']) && $_SESSION['admin'];
 
 <!-- Основной контент -->
 <section class="features-section">
-  <h2 class="features-title">✨ Почему выбирают «Банкетам.Нет»?</h2>
+  <h2 class="features-title">Почему выбирают «Банкетам.Нет»?</h2>
   
   <div class="features-grid">
     <div class="feature-card">
-      <h3>🏛️ Лучшие залы и рестораны</h3>
+      <h3>Лучшие залы и рестораны</h3>
       <p>Подберём идеальное место для вашего торжества — от камерных залов до больших ресторанов.</p>
     </div>
     
     <div class="feature-card">
-      <h3>🌿 Летние и закрытые веранды</h3>
+      <h3>Летние и закрытые веранды</h3>
       <p>Организуем банкет на свежем воздухе или в уютной закрытой веранде в любое время года.</p>
     </div>
     
     <div class="feature-card">
-      <h3>🤝 Помощь с выбором</h3>
+      <h3>Помощь с выбором</h3>
       <p>Наши менеджеры помогут выбрать помещение под любой бюджет и количество гостей.</p>
     </div>
   </div>

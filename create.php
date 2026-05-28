@@ -356,15 +356,41 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             to { transform: rotate(360deg); }
         }
 
-        
+        /* Адаптивность */ 
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                margin: 0 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            form input,
+            form select,
+            form textarea {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            form button {
+                padding: 12px;
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <!-- Кнопки навигации -->
         <div class="nav-buttons">
-            <a href="index.php" class="btn-nav">🏠 Главная</a>
-            <a href="history.php" class="btn-nav">📋 Мои заявки</a>
+            <a href="index.php" class="btn-nav">Главная</a>
+            <a href="history.php" class="btn-nav">Мои заявки</a>
         </div>
         
         <h1>🎉 Бронирование площадки</h1>
@@ -372,9 +398,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <?php if ($success): ?>
             <div class="success-message">
                 ✅ Заявка успешно отправлена!<br><br>
-                <a href="history.php">📋 Перейти к истории моих заявок →</a>
+                <a href="history.php">Перейти к истории моих заявок →</a>
                 <br><br>
-                🍽️ Спасибо, что выбрали нас! Мы свяжемся с вами в ближайшее время.
+                Спасибо, что выбрали нас! Мы свяжемся с вами в ближайшее время.
             </div>
         <?php elseif ($error): ?>
             <div class="error-message">
@@ -386,28 +412,28 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <?php if (!$success): ?>
         <form method="POST" action="" id="requestForm">
             
-            <label for="venue">🍽️ Выберите тип помещения</label>
+            <label for="venue">Выберите тип помещения</label>
             <select id="venue" name="venue" required>
-                <option value="Банкетный зал">🏛️ Банкетный зал</option>
-                <option value="Ресторан">🍷 Ресторан</option>
-                <option value="Летняя веранда">🌞 Летняя веранда</option>
-                <option value="Закрытая веранда">🏠 Закрытая веранда</option>
+                <option value="Банкетный зал">Банкетный зал</option>
+                <option value="Ресторан">Ресторан</option>
+                <option value="Летняя веранда">Летняя веранда</option>
+                <option value="Закрытая веранда">Закрытая веранда</option>
             </select>
 
-            <label for="date">📅 Дата и время проведения банкета</label>
+            <label for="date">Дата и время проведения банкета</label>
             <input id="date" type="datetime-local" name="date" required>
 
-            <label for="payment">💳 Способ оплаты</label>
+            <label for="payment">Способ оплаты</label>
             <select id="payment" name="payment" required>
-                <option value="наличные">💵 Наличные</option>
-                <option value="перевод">🏦 Переводом по номеру</option>
-                <option value="карта">💳 Банковской картой</option>
+                <option value="наличные">Наличные</option>
+                <option value="перевод">Переводом по номеру</option>
+                <option value="карта">Банковской картой</option>
             </select>
 
             <label for="review">📝 Дополнительные пожелания</label>
             <textarea id="review" name="review" placeholder="Опишите особые пожелания: меню, декор, музыкальное сопровождение и т.д..."></textarea>
              
-            <button type="submit" id="submitBtn">🎉 Забронировать</button>
+            <button type="submit" id="submitBtn">Забронировать</button>
         </form>
         <?php endif; ?>
     </div>

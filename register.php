@@ -454,7 +454,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         .back-home:hover {
             color: var(--gold);
         }
-
+/* Адаптивность */ 
+        @media (max-width: 550px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .logo h1 {
+                font-size: 28px;
+            }
+            
+            .form-header h2 {
+                font-size: 24px;
+            }
+            
+            .btn-register {
+                padding: 12px;
+                font-size: 18px;
+            }
+            
+            .form-group input {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -486,7 +509,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <form method="POST" action="" id="registerForm">
             <div class="form-group">
                 <label for="fullname">
-                    <span>👤</span> ФИО
+                    <span></span> ФИО
                 </label>
                 <input type="text" id="fullname" name="fullname" 
                        value="<?php echo htmlspecialchars($form_data['fullname'] ?? ''); ?>"
@@ -496,7 +519,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="form-group">
                 <label for="phone">
-                    <span>📱</span> Телефон
+                    <span></span> Телефон
                 </label>
                 <input type="tel" id="phone" name="phone" 
                        value="<?php echo htmlspecialchars($form_data['phone'] ?? ''); ?>"
@@ -507,7 +530,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="form-group">
                 <label for="email">
-                    <span>📧</span> Email
+                    <span></span> Email
                 </label>
                 <input type="email" id="email" name="email" 
                        value="<?php echo htmlspecialchars($form_data['email'] ?? ''); ?>"
@@ -517,7 +540,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="form-group">
                 <label for="login">
-                    <span>🔑</span> Логин
+                    <span></span> Логин
                 </label>
                 <input type="text" id="login" name="login" 
                        value="<?php echo htmlspecialchars($form_data['login'] ?? ''); ?>"
@@ -528,7 +551,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="form-group">
                 <label for="password">
-                    <span>🔒</span> Пароль
+                    <span></span> Пароль
                 </label>
                 <input type="password" id="password" name="password" 
                        placeholder="Минимум 8 символов" minlength="8" required>
@@ -537,7 +560,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="form-group">
                 <label for="confirm_password">
-                    <span>✅</span> Подтверждение пароля
+                    <span></span> Подтверждение пароля
                 </label>
                 <input type="password" id="confirm_password" name="confirm_password" 
                        placeholder="Повторите пароль" required>
@@ -545,7 +568,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
 
             <button type="submit" class="btn-register" id="submitBtn">
-                🎉 Зарегистрироваться
+                Зарегистрироваться
             </button>
         </form>
         <?php endif; ?>

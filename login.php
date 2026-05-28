@@ -368,7 +368,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 transform: translateY(0);
             }
         }
-
+ /* Адаптивность */ 
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .logo h1 {
+                font-size: 28px;
+            }
+            
+            .form-header h2 {
+                font-size: 24px;
+            }
+            
+            .btn-login {
+                padding: 12px;
+                font-size: 18px;
+            }
+        }
         /* Стили для иконок */
         .icon {
             display: inline-block;
@@ -410,14 +428,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <div class="form-group">
                 <label for="password">
-                    <span class="icon">🔒</span> Пароль
+                    <span class="icon"></span> Пароль
                 </label>
                 <input type="password" id="password" name="password" 
                        placeholder="Введите пароль" required>
             </div>
 
             <button type="submit" class="btn-login" id="submitBtn">
-                <span class="icon">🎉</span> Войти
+                <span class="icon"></span> Войти
             </button>
         </form>
 

@@ -460,7 +460,33 @@ $stats = $stats_query->fetch_assoc();
                 visibility: hidden;
             }
         }
+/* Адаптивность */ 
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 8px;
+            }
 
+            .nav-bar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .request-item {
+                padding: 20px;
+            }
+
+            .request-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
 </head>
 <body>
@@ -487,15 +513,15 @@ $stats = $stats_query->fetch_assoc();
             </div>
             <div class="stat-card">
                 <div class="stat-number" style="color: var(--gold);"><?= $stats['new_requests'] ?></div>
-                <div class="stat-label">🆕 Новые</div>
+                <div class="stat-label">Новые</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number" style="color: var(--forest-green);"><?= $stats['assigned'] ?></div>
-                <div class="stat-label">🍽️ Банкет назначен</div>
+                <div class="stat-label">Банкет назначен</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number" style="color: #b8860b;"><?= $stats['completed'] ?></div>
-                <div class="stat-label">✅ Банкет завершен</div>
+                <div class="stat-label">Банкет завершен</div>
             </div>
         </div>
 
